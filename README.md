@@ -9,8 +9,22 @@ Button pending is a basic Button indicate the different state of the asynchronou
 Add `pending_button` to your `pubspec.yaml` as a dependacy
 
 ```yaml
-dependencies: pending_button:0.0.9
+dependencies:
+  pending_button: ^1.0.0
 ```
+
+Requires Flutter 3.44 or later.
+
+### Upgrading to 1.0.0
+
+`package:flutter/material.dart` is deprecated, so the button now uses [`material_ui`](https://pub.dev/packages/material_ui). Your app should use it too:
+
+```sh
+flutter pub add material_ui
+dart fix --apply --code=migrate_design_widgets
+```
+
+If your app still uses `package:flutter/material.dart`, the button does not find its theme and shows default colors. In this case, stay on `pending_button: ^0.0.9` or set the colors on the button (`backgroundColor`, `foregroundColor`...).
 
 ## Usage
 
@@ -94,10 +108,10 @@ the `beforeFunction` can be used to check a condition before fire the main funct
 PendingButton(
     asynFunction: myFunction,
     beforeFunction: () {
-        if (passsword.lenght<8) return false;
+        if (password.length < 8) return false;
         if (login.isEmpty) return false;
         return true;
-    }
+    },
     child: Text('Authentificate'),
 ),
 ```
@@ -114,6 +128,7 @@ PendingButton(
 #### Basic usage
 
 ```dart
+// Create it in the State, not in the build method
 final controller = PendingButtonController();
 ...
 PendingButton(
@@ -124,6 +139,8 @@ PendingButton(
 ...
 controller.run();
 ```
+
+`run()` is ignored while the action is already running. Use one controller per button.
 
 ### Decortaion (Optinal)
 
@@ -142,39 +159,36 @@ controller.run();
 
 ## Principle
 
-Inspired from Riverpod [doc](https://riverpod.dev/docs/essentials/side_effects#going-further-showing-a-spinner--error-handling)
+The button keeps its state (idle, loading, success, error) and changes it when the action starts and ends. The callbacks are called from the action and never from `build`, so a rebuild of the parent cannot call them twice.
 
 ```dart
-Future<void>? pending;
+ButtonState state = ButtonState.idle;
+Timer? resetTimer;
 
-Widget build(BuildContext context) {
-    return FutureBuilder(
-        future: pending,
-        builder: (context, snapshot) {
-            if (snapshot.hasError && snapshot.connectionState != ConnectionState.waiting) {
-                widget.onError(snapshot.error);
-                 setState(() {
-                    pending = null;
-                });
-            }else if (snapshot.connectionState ==  ConnectionState.done){
-                widget.onSuccess(snapshot.data);
-                 setState(() {
-                    pending = null;
-                });
-            }
-            return AnimatedWidget(
-                onPressed:(){
-                    final future = widget.asynFunction();
-                    setState(() {
-                        pending = future;
-                    });
-                }
-                ...
-            );
-        }
-    );
+Future<void> onPressed() async {
+    if (state != ButtonState.idle) return;
+    setState(() => state = ButtonState.loading);
+    final dynamic result;
+    try {
+        result = await widget.asynFunction();
+    } catch (error) {
+        if (!mounted) return;
+        showResult(ButtonState.error);
+        widget.onError?.call(error);
+        return;
+    }
+    if (!mounted) return;
+    showResult(ButtonState.success);
+    widget.onSuccess?.call(result);
 }
 
+// Display the result for 1 second, the timer is cancelled in dispose
+void showResult(ButtonState result) {
+    setState(() => state = result);
+    resetTimer = Timer(const Duration(seconds: 1), () {
+        setState(() => state = ButtonState.idle);
+    });
+}
 ```
 
 ## Real example

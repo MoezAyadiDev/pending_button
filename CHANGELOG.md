@@ -1,3 +1,17 @@
+## 1.0.0
+
+- **Breaking** : Migrate from `package:flutter/material.dart` (deprecated) to `package:material_ui/material_ui.dart`. The app should use `material_ui` too, otherwise the button does not find the theme of the app. The `theme` parameter is now the `ThemeData` of `material_ui`.
+- **Breaking** : Require Flutter 3.44 / Dart 3.12 or later.
+- Fix : `onSuccess` and `onError` were called more than once when the parent was rebuilt during the success / error display.
+- Fix : A rebuild during the success / error display could cancel the next action, without calling `onSuccess` or `onError`.
+- Fix : A double tap, or `PendingButtonController.run()`, could run `asynFunction` twice, for example while an async `beforeFunction` was running.
+- Fix : A function declared as `dynamic` that returns a Future is now handled as asynchronous.
+- Fix : An exception thrown by `onSuccess` no longer calls `onError`.
+- Fix : A function that throws before returning its Future now calls `onError`.
+- Fix : `asynFunction` no longer runs if the button is removed while `beforeFunction` is running.
+- Fix : `PendingButtonController` keeps working when the parent creates a new one or gives it to another button.
+- Add : Tests.
+
 ## 0.0.9
 
 - Update : Dart SDK constraints.

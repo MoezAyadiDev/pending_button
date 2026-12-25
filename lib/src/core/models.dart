@@ -40,63 +40,62 @@ class ButtonDecoration {
     double? height,
     double? borderRadius,
     required ButtonState state,
-  }) =>
-      ButtonDecoration(
-        backgroundColor: backgroundColor ?? this.backgroundColor,
-        foregroundColor: foregroundColor ?? this.foregroundColor,
-        borderColor: borderColor ?? this.borderColor,
-        sucessColor: sucessColor,
-        errorColor: errorColor,
-        width: width ?? this.width,
-        height: height ?? this.height,
-        borderRadius: borderRadius ?? this.borderRadius,
-        buttonType: buttonType,
-        onCheckColor: onCheckColor,
-        state: state,
-      );
+  }) => ButtonDecoration(
+    backgroundColor: backgroundColor ?? this.backgroundColor,
+    foregroundColor: foregroundColor ?? this.foregroundColor,
+    borderColor: borderColor ?? this.borderColor,
+    sucessColor: sucessColor,
+    errorColor: errorColor,
+    width: width ?? this.width,
+    height: height ?? this.height,
+    borderRadius: borderRadius ?? this.borderRadius,
+    buttonType: buttonType,
+    onCheckColor: onCheckColor,
+    state: state,
+  );
 
   ButtonDecoration loading() => copyWith(
-        width: height,
-        borderRadius: height / 2,
-        state: ButtonState.loading,
-      );
+    width: height,
+    borderRadius: height / 2,
+    state: ButtonState.loading,
+  );
 
   ButtonDecoration success() => copyWith(
-        width: height,
-        backgroundColor: sucessColor,
-        foregroundColor: onCheckColor,
-        borderColor: darken(sucessColor),
-        borderRadius: height / 2,
-        state: ButtonState.success,
-      );
+    width: height,
+    backgroundColor: sucessColor,
+    foregroundColor: onCheckColor,
+    borderColor: darken(sucessColor),
+    borderRadius: height / 2,
+    state: ButtonState.success,
+  );
   ButtonDecoration error() => copyWith(
-        width: height,
-        backgroundColor: errorColor,
-        foregroundColor: onCheckColor,
-        borderColor: darken(errorColor),
-        borderRadius: height / 2,
-        state: ButtonState.error,
-      );
+    width: height,
+    backgroundColor: errorColor,
+    foregroundColor: onCheckColor,
+    borderColor: darken(errorColor),
+    borderRadius: height / 2,
+    state: ButtonState.error,
+  );
 
   ButtonDecoration idle() => copyWith(
-        width: width,
-        backgroundColor: backgroundColor,
-        foregroundColor: foregroundColor,
-        borderColor: borderColor,
-        state: ButtonState.idle,
-      );
+    width: width,
+    backgroundColor: backgroundColor,
+    foregroundColor: foregroundColor,
+    borderColor: borderColor,
+    state: ButtonState.idle,
+  );
   ButtonDecoration animate(ButtonState newState) => newState.when(
-        idle: () => idle(),
-        loading: () => loading(),
-        success: () => success(),
-        error: () => error(),
-      );
+    idle: () => idle(),
+    loading: () => loading(),
+    success: () => success(),
+    error: () => error(),
+  );
 
   double opacity(int index) => (index == 0)
       ? state.mayBeOr(idle: () => 1, or: () => 0)
       : (index == 1)
-          ? state.mayBeOr(loading: () => 1, or: () => 0)
-          : state.mayBeOr(success: () => 1, error: () => 1, or: () => 0);
+      ? state.mayBeOr(loading: () => 1, or: () => 0)
+      : state.mayBeOr(success: () => 1, error: () => 1, or: () => 0);
 
   @override
   String toString() {

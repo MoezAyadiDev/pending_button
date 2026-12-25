@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:pending_button/src/core/extensions.dart';
 import 'package:pending_button/src/core/helper.dart';
 import 'package:pending_button/src/core/models.dart';
@@ -154,11 +156,11 @@ class PendingButton extends StatelessWidget {
     this.onSuccess,
     this.theme,
     this.autoRun,
-  })  : buttonType = ButtonType.icon,
-        foregroundColor = iconColor,
-        backgroundColor = null,
-        borderColor = null,
-        borderRadius = 40;
+  }) : buttonType = ButtonType.icon,
+       foregroundColor = iconColor,
+       backgroundColor = null,
+       borderColor = null,
+       borderRadius = 40;
 
   /// Creates a oulined Pending button widget that indicate the different state of the asynchronous action.
   ///
@@ -200,8 +202,8 @@ class PendingButton extends StatelessWidget {
     this.onSuccess,
     this.theme,
     this.autoRun,
-  })  : buttonType = ButtonType.outline,
-        backgroundColor = null;
+  }) : buttonType = ButtonType.outline,
+       backgroundColor = null;
 
   /// Creates a Text Pending button widget that indicate the different state of the asynchronous action.
   ///
@@ -241,10 +243,10 @@ class PendingButton extends StatelessWidget {
     this.onSuccess,
     this.theme,
     this.autoRun,
-  })  : buttonType = ButtonType.text,
-        borderColor = null,
-        backgroundColor = null,
-        borderRadius = 10;
+  }) : buttonType = ButtonType.text,
+       borderColor = null,
+       backgroundColor = null,
+       borderRadius = 10;
 
   @override
   Widget build(BuildContext context) {
@@ -252,19 +254,22 @@ class PendingButton extends StatelessWidget {
     ThemeData appTheme = theme ?? Theme.of(context);
     ColorScheme colorScheme = appTheme.colorScheme;
 
-    Color? colorBackground = backgroundColor ??
+    Color? colorBackground =
+        backgroundColor ??
         buttonType.mayBeOr<Color?>(
           normal: () => colorScheme.primary,
           or: () => null,
         );
-    Color colorForeground = foregroundColor ??
+    Color colorForeground =
+        foregroundColor ??
         buttonType.when<Color>(
           normal: () => colorScheme.onPrimary,
           text: () => colorScheme.primary,
           icon: () => colorScheme.primary,
           outline: () => colorScheme.primary,
         );
-    Color? colorBorder = borderColor ??
+    Color? colorBorder =
+        borderColor ??
         buttonType.when<Color?>(
           normal: () => darken(colorBackground),
           text: () => null,

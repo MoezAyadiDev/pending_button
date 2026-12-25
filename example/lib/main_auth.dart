@@ -3,7 +3,7 @@ import 'package:example/util/auth_controller.dart';
 import 'package:example/util/models.dart';
 import 'package:example/widgets/home_screen.dart';
 import 'package:example/widgets/text_field_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pending_button/pending_button.dart';
 
 void main() {
@@ -52,11 +52,9 @@ class _AuthPageState extends State<AuthPage> {
     bool checkResetPaswordValidity() {
       final isValidForm = authController.checkResetPasswordValidity();
       if (!isValidForm) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('The login is resuired'),
-          ),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('The login is resuired')));
       }
       return isValidForm;
     }
@@ -68,10 +66,7 @@ class _AuthPageState extends State<AuthPage> {
           child: Column(
             children: [
               const SizedBox(height: 30),
-              Text(
-                'Authentification',
-                style: context.themeText.headlineLarge,
-              ),
+              Text('Authentification', style: context.themeText.headlineLarge),
               const SizedBox(height: 30),
               Container(
                 width: 400,
@@ -158,12 +153,12 @@ class _AuthPageState extends State<AuthPage> {
                           ),
                         ),
                       ],
-                    )
+                    ),
                   ],
                 ),
               ),
               const Text('Login: flutter password:1234'),
-              const Text('Login: dart password:1234   ')
+              const Text('Login: dart password:1234   '),
             ],
           ),
         ),
@@ -176,11 +171,9 @@ class _AuthPageState extends State<AuthPage> {
     if (error is Failures) {
       message = error.message;
     }
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-      ),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   void _onSuccess(BuildContext context, UserModel user) {
@@ -191,10 +184,8 @@ class _AuthPageState extends State<AuthPage> {
   }
 
   void _onResetPasswordSuccess(BuildContext context, String password) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('The password is $password'),
-      ),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text('The password is $password')));
   }
 }
