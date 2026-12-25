@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pending_button/pending_button.dart';
 
 void main() {
@@ -44,8 +44,9 @@ class _MyAppState extends State<MyApp> {
         isDark: theme == ThemeMode.dark,
         callback: () {
           setState(() {
-            theme =
-                (theme == ThemeMode.dark) ? ThemeMode.light : ThemeMode.dark;
+            theme = (theme == ThemeMode.dark)
+                ? ThemeMode.light
+                : ThemeMode.dark;
           });
         },
       ),
@@ -53,28 +54,33 @@ class _MyAppState extends State<MyApp> {
   }
 }
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   final bool isDark;
   final VoidCallback callback;
 
-  const HomePage({
-    super.key,
-    required this.isDark,
-    required this.callback,
-  });
+  const HomePage({super.key, required this.isDark, required this.callback});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  final autoRun = PendingButtonController();
+
   @override
   Widget build(BuildContext context) {
-    PendingButtonController autoRun = PendingButtonController();
     return Scaffold(
       appBar: AppBar(
         title: const Text('Pending button'),
         actions: [
           IconButton(
             icon: Icon(
-              isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+              widget.isDark
+                  ? Icons.light_mode_rounded
+                  : Icons.dark_mode_rounded,
             ),
             tooltip: 'Theme',
-            onPressed: callback,
+            onPressed: widget.callback,
           ),
           const SizedBox(width: 30),
         ],
@@ -151,11 +157,9 @@ class HomePage extends StatelessWidget {
               PendingButton.icon(
                 asynFunction: myFunction,
                 onError: (Exception error) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(error.toString()),
-                    ),
-                  );
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(SnackBar(content: Text(error.toString())));
                 },
                 onSuccess: (result) {},
                 child: const Icon(Icons.delete),
@@ -182,13 +186,10 @@ class HomePage extends StatelessWidget {
                   return true;
                 },
                 onSuccess: (data) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(data.toString()),
-                    ),
-                  );
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(SnackBar(content: Text(data.toString())));
                 },
-                autoRun: autoRun,
                 child: const Text('Not synchronise function'),
               ),
             ],
@@ -199,29 +200,30 @@ class HomePage extends StatelessWidget {
   }
 
   Future<bool> futureFunction() =>
-      Future.delayed(const Duration(seconds: 2)).then(
-        (value) {
-          return true;
-        },
-      );
-  Future<bool> futureFunction2(int text1, int text2, int text3, int text4,
-          int text5, int text6, int text7, int text8, int text9) =>
-      Future.delayed(const Duration(seconds: 2)).then(
-        (value) {
-          throw const Failures(message: 'Authentification fail');
-        },
-      );
+      Future.delayed(const Duration(seconds: 2)).then((value) {
+        return true;
+      });
+  Future<bool> futureFunction2(
+    int text1,
+    int text2,
+    int text3,
+    int text4,
+    int text5,
+    int text6,
+    int text7,
+    int text8,
+    int text9,
+  ) => Future.delayed(const Duration(seconds: 2)).then((value) {
+    throw const Failures(message: 'Authentification fail');
+  });
   Future<void> futureErrorFunction() =>
-      Future.delayed(const Duration(seconds: 2)).then(
-        (value) {
-          throw const Failures(message: 'Authentification fail');
-        },
-      );
-  Future<void> myFunction() => Future.delayed(const Duration(seconds: 2)).then(
-        (value) {
-          throw Exception('Authentification fail');
-        },
-      );
+      Future.delayed(const Duration(seconds: 2)).then((value) {
+        throw const Failures(message: 'Authentification fail');
+      });
+  Future<void> myFunction() =>
+      Future.delayed(const Duration(seconds: 2)).then((value) {
+        throw Exception('Authentification fail');
+      });
 }
 
 class Failures implements Exception {

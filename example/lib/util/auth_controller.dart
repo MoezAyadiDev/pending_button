@@ -5,9 +5,7 @@ class AuthController {
   String _login;
   String _password;
   final FakeDatabase _db = const FakeDatabase();
-  AuthController()
-      : _login = '',
-        _password = '';
+  AuthController() : _login = '', _password = '';
 
   void loginChanged(String value) {
     _login = value;

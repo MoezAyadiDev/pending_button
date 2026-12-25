@@ -46,127 +46,112 @@ class _ButtonWidget extends StatefulWidget {
 }
 
 class _ButtonWidgetState extends State<_ButtonWidget> {
-  Future<void>? pending;
+  //How long the success or error state is displayed
+  static const _resultDuration = Duration(seconds: 1);
+
+  ButtonState _buttonState = ButtonState.idle;
+
+  //True from the tap until the action ends, including beforeFunction
+  bool _isRunning = false;
+
+  Timer? _resetTimer;
+
   @override
   void initState() {
     super.initState();
-    if (widget.autoRun != null) {
-      widget.autoRun?._attach(_runAsync);
+    widget.autoRun?._attach(_onPressed);
+  }
+
+  @override
+  void didUpdateWidget(covariant _ButtonWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.autoRun != widget.autoRun) {
+      oldWidget.autoRun?._detach(_onPressed);
+      widget.autoRun?._attach(_onPressed);
     }
   }
 
   @override
   void dispose() {
-    if (widget.autoRun != null) {
-      widget.autoRun?._detach();
-    }
+    _resetTimer?.cancel();
+    widget.autoRun?._detach(_onPressed);
     super.dispose();
-  }
-
-  Future<void> _runAsync() async {
-    if (pending != null) return;
-    _onPressed();
   }
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<dynamic>(
-      future: pending,
-      builder: (context, snapshot) {
-        late ButtonState buttonState;
-        if (snapshot.connectionState == ConnectionState.none) {
-          buttonState = ButtonState.idle;
-        } else if (snapshot.hasError &&
-            snapshot.connectionState != ConnectionState.waiting) {
-          Future.delayed(Duration.zero).then(
-            (value) {
-              if (widget.onError != null) {
-                widget.onError!(snapshot.error);
-              }
-            },
-          );
-          Future.delayed(const Duration(seconds: 1)).then(
-            (value) {
-              if (mounted) {
-                setState(
-                  () {
-                    pending = null;
-                  },
-                );
-              }
-            },
-          );
-          buttonState = ButtonState.error;
-        } else if (snapshot.connectionState == ConnectionState.done) {
-          Future.delayed(Duration.zero).then(
-            (value) {
-              if (widget.onSuccess != null) {
-                widget.onSuccess!(snapshot.data);
-              }
-            },
-          );
-          Future.delayed(const Duration(seconds: 1)).then((value) {
-            if (mounted) {
-              setState(() {
-                pending = null;
-              });
-            }
-          });
-          buttonState = ButtonState.success;
-        } else if (snapshot.connectionState == ConnectionState.waiting) {
-          buttonState = ButtonState.loading;
-        } else {
-          buttonState = ButtonState.idle;
-        }
-
-        return _ButtonAnimated(
-          backgroundColor: widget.backgroundColor,
-          borderColor: widget.borderColor,
-          buttonState: buttonState,
-          foregroundColor: widget.foregroundColor,
-          height: widget.height,
-          borderRadius: widget.borderRadius,
-          width: widget.width,
-          buttonType: widget.buttonType,
-          succesColor: widget.succesColor,
-          errorColor: widget.errorColor,
-          animationDuration: widget.animationDuration,
-          onCheckColor: widget.onCheckColor,
-          mediumTheme: widget.mediumTheme,
-          onPressed: _onPressed,
-          child: widget.child,
-        );
-      },
+    return _ButtonAnimated(
+      backgroundColor: widget.backgroundColor,
+      borderColor: widget.borderColor,
+      buttonState: _buttonState,
+      foregroundColor: widget.foregroundColor,
+      height: widget.height,
+      borderRadius: widget.borderRadius,
+      width: widget.width,
+      buttonType: widget.buttonType,
+      succesColor: widget.succesColor,
+      errorColor: widget.errorColor,
+      animationDuration: widget.animationDuration,
+      onCheckColor: widget.onCheckColor,
+      mediumTheme: widget.mediumTheme,
+      onPressed: _onPressed,
+      child: widget.child,
     );
   }
 
-  bool chcekSync(Function func) {
-    if (func is Future Function()) return true;
-    return false;
+  //Single entry point for the taps and the controller
+  Future<void> _onPressed() async {
+    if (_isRunning || _buttonState != ButtonState.idle) return;
+    _isRunning = true;
+    try {
+      if (widget.beforeFunction != null) {
+        final beforeResult = await widget.beforeFunction!();
+        if (!mounted || !beforeResult) return;
+      }
+      await _runAction();
+    } finally {
+      _isRunning = false;
+    }
   }
 
-  void _onPressed() async {
-    if (widget.beforeFunction != null) {
-      final beforResult = await widget.beforeFunction!();
-      if (!beforResult) return;
+  Future<void> _runAction() async {
+    //Only the errors of asynFunction are sent to onError, so the callbacks
+    //are called outside of the try blocks
+    final dynamic response;
+    try {
+      response = widget.asynFunction();
+    } catch (error) {
+      widget.onError?.call(error);
+      return;
     }
-    if (chcekSync(widget.asynFunction)) {
-      final future = (widget.asynFunction() as Future<void>);
-      setState(() {
-        pending = future;
-      });
-    } else {
-      try {
-        final functionResponse = widget.asynFunction();
 
-        if (widget.onSuccess != null) {
-          widget.onSuccess!(functionResponse);
-        }
-      } catch (er) {
-        if (widget.onError != null) {
-          widget.onError!(er);
-        }
-      }
+    //Check the returned value and not the function type: a function declared
+    //as dynamic can also return a Future
+    if (response is! Future) {
+      widget.onSuccess?.call(response);
+      return;
     }
+
+    setState(() => _buttonState = ButtonState.loading);
+    final dynamic result;
+    try {
+      result = await response;
+    } catch (error) {
+      if (!mounted) return;
+      _showResult(ButtonState.error);
+      widget.onError?.call(error);
+      return;
+    }
+    if (!mounted) return;
+    _showResult(ButtonState.success);
+    widget.onSuccess?.call(result);
+  }
+
+  //Display the result, then go back to idle
+  void _showResult(ButtonState result) {
+    setState(() => _buttonState = result);
+    _resetTimer = Timer(_resultDuration, () {
+      setState(() => _buttonState = ButtonState.idle);
+    });
   }
 }

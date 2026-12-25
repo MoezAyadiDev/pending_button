@@ -1,18 +1,13 @@
 import 'package:example/util/models.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HomeScreen extends StatelessWidget {
   final UserModel user;
-  const HomeScreen({
-    super.key,
-    required this.user,
-  });
+  const HomeScreen({super.key, required this.user});
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Home page'),
-      ),
+      appBar: AppBar(title: const Text('Home page')),
       body: SingleChildScrollView(
         child: Center(
           child: SizedBox(
@@ -24,9 +19,7 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      const CircleAvatar(
-                        child: Icon(Icons.person),
-                      ),
+                      const CircleAvatar(child: Icon(Icons.person)),
                       const SizedBox(width: 40),
                       Text('Welcom ${user.login}'),
                     ],
@@ -46,7 +39,7 @@ class HomeScreen extends StatelessWidget {
                       const SizedBox(width: 40),
                       Text(user.phone),
                     ],
-                  )
+                  ),
                 ],
               ),
             ),

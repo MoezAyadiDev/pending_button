@@ -113,9 +113,7 @@ class _ButtonAnimatedState extends State<_ButtonAnimated>
   @override
   void didUpdateWidget(covariant _ButtonAnimated oldWidget) {
     if (currentState.last.state != widget.buttonState) {
-      currentState.add(
-        buttonDecore.animate(widget.buttonState),
-      );
+      currentState.add(buttonDecore.animate(widget.buttonState));
       if (widget.buttonState == ButtonState.success) {
         checkWidget = _widgetSucess;
       } else if (widget.buttonState == ButtonState.error) {
@@ -135,56 +133,62 @@ class _ButtonAnimatedState extends State<_ButtonAnimated>
     _animateWidth = Tween<double>(begin: etat1.width, end: etat2.width).animate(
       CurvedAnimation(
         parent: _animationController,
-        curve: Interval(0, (etat1.width > etat2.width) ? 1 : 0.6,
-            curve: Curves.easeInOutCirc),
+        curve: Interval(
+          0,
+          (etat1.width > etat2.width) ? 1 : 0.6,
+          curve: Curves.easeInOutCirc,
+        ),
       ),
     );
 
-    _animateBounce = TweenSequence(
-      <TweenSequenceItem<double>>[
-        TweenSequenceItem<double>(tween: Tween(begin: 0.0, end: 0), weight: 5),
-        TweenSequenceItem<double>(tween: Tween(begin: 0, end: 4), weight: 2),
-        TweenSequenceItem<double>(tween: Tween(begin: 4, end: -4), weight: 1),
-        TweenSequenceItem<double>(tween: Tween(begin: -4, end: 3), weight: 1),
-        TweenSequenceItem<double>(tween: Tween(begin: 3, end: -1), weight: 1),
-        TweenSequenceItem<double>(tween: Tween(begin: -1, end: 0), weight: 1),
-      ],
-    ).animate(_animationController);
+    _animateBounce = TweenSequence(<TweenSequenceItem<double>>[
+      TweenSequenceItem<double>(tween: Tween(begin: 0.0, end: 0), weight: 5),
+      TweenSequenceItem<double>(tween: Tween(begin: 0, end: 4), weight: 2),
+      TweenSequenceItem<double>(tween: Tween(begin: 4, end: -4), weight: 1),
+      TweenSequenceItem<double>(tween: Tween(begin: -4, end: 3), weight: 1),
+      TweenSequenceItem<double>(tween: Tween(begin: 3, end: -1), weight: 1),
+      TweenSequenceItem<double>(tween: Tween(begin: -1, end: 0), weight: 1),
+    ]).animate(_animationController);
 
     _animateBorederRadius =
-        Tween<double>(begin: etat1.borderRadius, end: etat2.borderRadius)
-            .animate(
-      CurvedAnimation(
-        parent: _animationController,
-        curve:
-            (etat2.state == ButtonState.idle && etat1.state != ButtonState.idle)
+        Tween<double>(
+          begin: etat1.borderRadius,
+          end: etat2.borderRadius,
+        ).animate(
+          CurvedAnimation(
+            parent: _animationController,
+            curve:
+                (etat2.state == ButtonState.idle &&
+                    etat1.state != ButtonState.idle)
                 ? const Interval(0.6, 1, curve: Curves.easeInOut)
                 : const Interval(0, 0.4, curve: Curves.easeInOut),
-      ),
-    );
+          ),
+        );
     _animateOpacityMain =
         Tween<double>(begin: etat1.opacity(0), end: etat2.opacity(0)).animate(
-      CurvedAnimation(
-        parent: _animationController,
-        curve: Interval((etat2.opacity(0) == 1) ? 0.8 : 0,
-            (etat2.opacity(0) == 1) ? 1 : 0.2,
-            curve: Curves.easeInOut),
-      ),
-    );
+          CurvedAnimation(
+            parent: _animationController,
+            curve: Interval(
+              (etat2.opacity(0) == 1) ? 0.8 : 0,
+              (etat2.opacity(0) == 1) ? 1 : 0.2,
+              curve: Curves.easeInOut,
+            ),
+          ),
+        );
     _animateOpacityLoading =
         Tween<double>(begin: etat1.opacity(1), end: etat2.opacity(1)).animate(
-      CurvedAnimation(
-        parent: _animationController,
-        curve: const Interval(0, 1, curve: Curves.easeInOut),
-      ),
-    );
+          CurvedAnimation(
+            parent: _animationController,
+            curve: const Interval(0, 1, curve: Curves.easeInOut),
+          ),
+        );
     _animateOpacityCheck =
         Tween<double>(begin: etat1.opacity(2), end: etat2.opacity(2)).animate(
-      CurvedAnimation(
-        parent: _animationController,
-        curve: const Interval(0, 1, curve: Curves.easeInOut),
-      ),
-    );
+          CurvedAnimation(
+            parent: _animationController,
+            curve: const Interval(0, 1, curve: Curves.easeInOut),
+          ),
+        );
   }
 
   @override
@@ -200,11 +204,12 @@ class _ButtonAnimatedState extends State<_ButtonAnimated>
         final colorBorder = getBoredrColor();
         double bounce = (currentState.length == 1)
             ? 0
-            : (currentState[1]
-                    .state
-                    .has([ButtonState.error, ButtonState.success]))
-                ? _animateBounce.value
-                : 0;
+            : (currentState[1].state.has([
+                ButtonState.error,
+                ButtonState.success,
+              ]))
+            ? _animateBounce.value
+            : 0;
         return SizedBox(
           height: buttonDecore.height + 5,
           width: buttonDecore.width + 5,
@@ -213,15 +218,18 @@ class _ButtonAnimatedState extends State<_ButtonAnimated>
             fit: StackFit.loose,
             children: [
               Material(
-                textStyle: widget.mediumTheme
-                    .copyWith(color: buttonDecore.foregroundColor),
-                borderRadius:
-                    BorderRadius.circular(_animateBorederRadius.value),
+                textStyle: widget.mediumTheme.copyWith(
+                  color: buttonDecore.foregroundColor,
+                ),
+                borderRadius: BorderRadius.circular(
+                  _animateBorederRadius.value,
+                ),
                 color: Colors.transparent,
                 child: InkWell(
                   customBorder: RoundedRectangleBorder(
-                    borderRadius:
-                        BorderRadius.circular(_animateBorederRadius.value),
+                    borderRadius: BorderRadius.circular(
+                      _animateBorederRadius.value,
+                    ),
                   ),
                   hoverColor: lighten(buttonDecore.backgroundColor),
                   onTap: currentState[0].state == ButtonState.idle
@@ -232,8 +240,9 @@ class _ButtonAnimatedState extends State<_ButtonAnimated>
                     width: _animateWidth.value + bounce,
                     decoration: BoxDecoration(
                       color: colorBack,
-                      borderRadius:
-                          BorderRadius.circular(_animateBorederRadius.value),
+                      borderRadius: BorderRadius.circular(
+                        _animateBorederRadius.value,
+                      ),
                       border: colorBorder != null
                           ? Border.all(color: colorBorder)
                           : null,
@@ -266,114 +275,77 @@ class _ButtonAnimatedState extends State<_ButtonAnimated>
     );
   }
 
-  Widget get _widgetMain => Padding(
-        padding: _padding(),
-        child: widget.child,
-      );
+  Widget get _widgetMain => Padding(padding: _padding(), child: widget.child);
 
   Widget get _widgetLoading => Align(
-        alignment: Alignment.center,
-        child: SizedBox(
-          width: buttonDecore.height - 12,
-          height: buttonDecore.height - 12,
-          child: CircularProgressIndicator(
-            color: widget.foregroundColor,
-            strokeWidth: 2,
-          ),
-        ),
-      );
+    alignment: Alignment.center,
+    child: SizedBox(
+      width: buttonDecore.height - 12,
+      height: buttonDecore.height - 12,
+      child: CircularProgressIndicator(
+        color: widget.foregroundColor,
+        strokeWidth: 2,
+      ),
+    ),
+  );
 
   Widget get _widgetSucess => Align(
-        alignment: Alignment.center,
-        child: widget.buttonType.when(
-          normal: () => Icon(
-            Icons.check,
-            color: widget.onCheckColor,
-          ),
-          text: () => Icon(
-            Icons.check,
-            color: widget.succesColor,
-          ),
-          icon: () => Icon(
-            Icons.check,
-            color: widget.succesColor,
-          ),
-          outline: () => Icon(
-            Icons.check,
-            color: widget.succesColor,
-          ),
-        ),
-      );
+    alignment: Alignment.center,
+    child: widget.buttonType.when(
+      normal: () => Icon(Icons.check, color: widget.onCheckColor),
+      text: () => Icon(Icons.check, color: widget.succesColor),
+      icon: () => Icon(Icons.check, color: widget.succesColor),
+      outline: () => Icon(Icons.check, color: widget.succesColor),
+    ),
+  );
 
   Widget get _widgetError => Align(
-        alignment: Alignment.center,
-        child: SizedBox(
-          // width: height - 12,
-          // height: height - 12,
-          child: widget.buttonType.when(
-            normal: () => Icon(
-              Icons.priority_high_rounded,
-              color: widget.onCheckColor,
-            ),
-            text: () => Icon(
-              Icons.priority_high_rounded,
-              color: widget.errorColor,
-            ),
-            icon: () => Icon(
-              Icons.priority_high_rounded,
-              color: widget.errorColor,
-            ),
-            outline: () => Icon(
-              Icons.priority_high_rounded,
-              color: widget.errorColor,
-            ),
-          ),
-        ),
-      );
+    alignment: Alignment.center,
+    child: SizedBox(
+      // width: height - 12,
+      // height: height - 12,
+      child: widget.buttonType.when(
+        normal: () =>
+            Icon(Icons.priority_high_rounded, color: widget.onCheckColor),
+        text: () => Icon(Icons.priority_high_rounded, color: widget.errorColor),
+        icon: () => Icon(Icons.priority_high_rounded, color: widget.errorColor),
+        outline: () =>
+            Icon(Icons.priority_high_rounded, color: widget.errorColor),
+      ),
+    ),
+  );
 
   Widget initWidget() => Material(
-        textStyle: widget.mediumTheme.copyWith(color: widget.foregroundColor),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 2.5, horizontal: 2.5),
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(widget.borderRadius),
-              color: widget.backgroundColor,
-              border: widget.borderColor != null
-                  ? Border.all(color: widget.borderColor!)
-                  : null,
-            ),
-            key: childKey,
-            padding: const EdgeInsets.symmetric(vertical: 1),
-            width: widget.width,
-            height: widget.height,
-            child: Stack(
-              fit: StackFit.loose,
-              alignment: AlignmentDirectional.center,
-              children: [_widgetMain],
-            ),
-          ),
+    textStyle: widget.mediumTheme.copyWith(color: widget.foregroundColor),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(vertical: 2.5, horizontal: 2.5),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(widget.borderRadius),
+          color: widget.backgroundColor,
+          border: widget.borderColor != null
+              ? Border.all(color: widget.borderColor!)
+              : null,
         ),
-      );
+        key: childKey,
+        padding: const EdgeInsets.symmetric(vertical: 1),
+        width: widget.width,
+        height: widget.height,
+        child: Stack(
+          fit: StackFit.loose,
+          alignment: AlignmentDirectional.center,
+          children: [_widgetMain],
+        ),
+      ),
+    ),
+  );
 
   EdgeInsets _padding() => widget.buttonType.when(
-        normal: () => const EdgeInsets.symmetric(
-          horizontal: 20.0,
-          vertical: 6.0,
-        ),
-        text: () => const EdgeInsets.symmetric(
-          horizontal: 10.0,
-          vertical: 6.0,
-        ),
-        icon: () => const EdgeInsets.symmetric(
-          horizontal: 1.0,
-          vertical: 1.0,
-        ),
-        outline: () => const EdgeInsets.symmetric(
-          horizontal: 20.0,
-          vertical: 6.0,
-        ),
-      );
+    normal: () => const EdgeInsets.symmetric(horizontal: 20.0, vertical: 6.0),
+    text: () => const EdgeInsets.symmetric(horizontal: 10.0, vertical: 6.0),
+    icon: () => const EdgeInsets.symmetric(horizontal: 1.0, vertical: 1.0),
+    outline: () => const EdgeInsets.symmetric(horizontal: 20.0, vertical: 6.0),
+  );
 
   Color? getMainColor(ButtonState btnState) {
     return btnState.when(
@@ -401,41 +373,59 @@ class _ButtonAnimatedState extends State<_ButtonAnimated>
       return getMainColor(currentState[0].state);
     }
     return currentState[1].state.when(
-          idle: () => currentState[0].state.mayBeOr(
-                or: () => widget.backgroundColor,
-                success: () => Color.lerp(getMainColor(currentState[1].state),
-                    widget.backgroundColor, _animationController.value),
-                error: () => Color.lerp(getMainColor(currentState[1].state),
-                    widget.backgroundColor, _animationController.value),
-              ),
-          loading: () => widget.backgroundColor,
-          success: () => Color.lerp(widget.backgroundColor,
-              getMainColor(currentState[1].state), _animationController.value),
-          error: () => Color.lerp(widget.backgroundColor,
-              getMainColor(currentState[1].state), _animationController.value),
-        );
+      idle: () => currentState[0].state.mayBeOr(
+        or: () => widget.backgroundColor,
+        success: () => Color.lerp(
+          getMainColor(currentState[1].state),
+          widget.backgroundColor,
+          _animationController.value,
+        ),
+        error: () => Color.lerp(
+          getMainColor(currentState[1].state),
+          widget.backgroundColor,
+          _animationController.value,
+        ),
+      ),
+      loading: () => widget.backgroundColor,
+      success: () => Color.lerp(
+        widget.backgroundColor,
+        getMainColor(currentState[1].state),
+        _animationController.value,
+      ),
+      error: () => Color.lerp(
+        widget.backgroundColor,
+        getMainColor(currentState[1].state),
+        _animationController.value,
+      ),
+    );
   }
 
   Color? getBoredrColor() {
     if (currentState.length == 1) {
       return currentState[0].state.when(
-            idle: () => widget.borderColor,
-            loading: () => widget.borderColor,
-            success: () => darken(widget.succesColor),
-            error: () => darken(widget.errorColor),
-          );
+        idle: () => widget.borderColor,
+        loading: () => widget.borderColor,
+        success: () => darken(widget.succesColor),
+        error: () => darken(widget.errorColor),
+      );
     }
     return currentState[1].state.when(
-          idle: () => currentState[0].state.mayBeOr(
-                or: () => widget.borderColor,
-                success: () => widget.borderColor,
-                error: () => widget.borderColor,
-              ),
-          loading: () => widget.borderColor,
-          success: () => Color.lerp(widget.borderColor,
-              darken(widget.succesColor), _animationController.value),
-          error: () => Color.lerp(widget.borderColor, darken(widget.errorColor),
-              _animationController.value),
-        );
+      idle: () => currentState[0].state.mayBeOr(
+        or: () => widget.borderColor,
+        success: () => widget.borderColor,
+        error: () => widget.borderColor,
+      ),
+      loading: () => widget.borderColor,
+      success: () => Color.lerp(
+        widget.borderColor,
+        darken(widget.succesColor),
+        _animationController.value,
+      ),
+      error: () => Color.lerp(
+        widget.borderColor,
+        darken(widget.errorColor),
+        _animationController.value,
+      ),
+    );
   }
 }

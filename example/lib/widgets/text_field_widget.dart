@@ -1,17 +1,7 @@
 import 'package:example/util/app_contexts.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-enum CelType {
-  text,
-  number,
-  int,
-  date,
-  email,
-  password,
-  image,
-  check,
-  list,
-}
+enum CelType { text, number, int, date, email, password, image, check, list }
 
 class EditTextField extends StatefulWidget {
   final String? hint;
@@ -50,10 +40,10 @@ class _EditTextFieldState extends State<EditTextField> {
       text: widget.initialValue != null
           ? widget.initialValue.toString()
           : widget.celType == CelType.int
-              ? '0'
-              : widget.celType == CelType.number
-                  ? '0.0'
-                  : '',
+          ? '0'
+          : widget.celType == CelType.number
+          ? '0.0'
+          : '',
     );
     isObscureText = widget.celType == CelType.password ? true : false;
     if (widget.checkValidity != null) {
@@ -130,9 +120,7 @@ class _EditTextFieldState extends State<EditTextField> {
                 vertical: (widget.maxLine != null) ? 10 : 0,
               ),
               focusedBorder: OutlineInputBorder(
-                borderSide: BorderSide(
-                  color: context.themeColor.primary,
-                ),
+                borderSide: BorderSide(color: context.themeColor.primary),
               ),
               suffixIcon: widget.celType == CelType.password
                   ? IconButton(
@@ -159,8 +147,9 @@ class _EditTextFieldState extends State<EditTextField> {
           height: 20,
           child: Text(
             errorText(),
-            style: context.themeText.bodySmall!
-                .copyWith(color: context.themeColor.error),
+            style: context.themeText.bodySmall!.copyWith(
+              color: context.themeColor.error,
+            ),
           ),
         ),
       ],

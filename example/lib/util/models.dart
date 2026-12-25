@@ -3,8 +3,11 @@ class UserModel {
   final String email;
   final String phone;
 
-  const UserModel(
-      {required this.login, required this.email, required this.phone});
+  const UserModel({
+    required this.login,
+    required this.email,
+    required this.phone,
+  });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
     if (json['status']) {
