@@ -10,7 +10,7 @@ Add `pending_button` to your `pubspec.yaml` as a dependacy
 
 ```yaml
 dependencies:
-  pending_button: ^1.0.0
+  pending_button: ^1.0.1
 ```
 
 Requires Flutter 3.44 or later.
@@ -24,7 +24,7 @@ flutter pub add material_ui
 dart fix --apply --code=migrate_design_widgets
 ```
 
-If your app still uses `package:flutter/material.dart`, the button does not find its theme and shows default colors. In this case, stay on `pending_button: ^0.0.9` or set the colors on the button (`backgroundColor`, `foregroundColor`...).
+Moving your app to `material_ui` is the long-term solution. If your app still uses `package:flutter/material.dart`, the button finds its theme since version 1.0.1. Only the `theme` parameter must be a `ThemeData` of `material_ui`.
 
 ## Usage
 
@@ -151,6 +151,7 @@ controller.run();
 | height            | widget height         | ✅       | ✅      | ✅     | ✅   |
 | backgroundColor   | Primary color         | ✅       | ⛔      | ⛔     | ⛔   |
 | foregroundColor   | onPrimary             | ✅       | ✅      | ✅     | ⛔   |
+| iconColor         | Primary color         | ⛔       | ⛔      | ⛔     | ✅   |
 | successColor      | Green                 | ✅       | ✅      | ✅     | ✅   |
 | errorColor        | Error color           | ✅       | ✅      | ✅     | ✅   |
 | borderColor       | background or pirmary | ✅       | ✅      | ⛔     | ⛔   |

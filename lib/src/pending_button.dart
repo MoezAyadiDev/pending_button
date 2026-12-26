@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pending_button/src/core/extensions.dart';
 import 'package:pending_button/src/core/helper.dart';
 import 'package:pending_button/src/core/models.dart';
+import 'package:pending_button/src/core/theme.dart';
 // import 'pending_button_controller.dart';
 
 part '../src/widget/button_widget.dart';
@@ -251,22 +252,21 @@ class PendingButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     //Using the theme from Application
-    ThemeData appTheme = theme ?? Theme.of(context);
-    ColorScheme colorScheme = appTheme.colorScheme;
+    final appTheme = resolveButtonTheme(context, theme);
 
     Color? colorBackground =
         backgroundColor ??
         buttonType.mayBeOr<Color?>(
-          normal: () => colorScheme.primary,
+          normal: () => appTheme.primary,
           or: () => null,
         );
     Color colorForeground =
         foregroundColor ??
         buttonType.when<Color>(
-          normal: () => colorScheme.onPrimary,
-          text: () => colorScheme.primary,
-          icon: () => colorScheme.primary,
-          outline: () => colorScheme.primary,
+          normal: () => appTheme.onPrimary,
+          text: () => appTheme.primary,
+          icon: () => appTheme.primary,
+          outline: () => appTheme.primary,
         );
     Color? colorBorder =
         borderColor ??
@@ -274,10 +274,10 @@ class PendingButton extends StatelessWidget {
           normal: () => darken(colorBackground),
           text: () => null,
           icon: () => null,
-          outline: () => colorScheme.primary,
+          outline: () => appTheme.primary,
         );
     Color colorSucess = successColor ?? Colors.green[600]!;
-    Color colorError = errorColor ?? colorScheme.error;
+    Color colorError = errorColor ?? appTheme.error;
 
     return _ButtonWidget(
       onError: onError,
@@ -293,20 +293,22 @@ class PendingButton extends StatelessWidget {
       buttonType: buttonType,
       succesColor: colorSucess,
       errorColor: colorError,
-      onCheckColor: colorScheme.onTertiary,
+      onCheckColor: appTheme.onTertiary,
       animationDuration: animationDuration ?? const Duration(milliseconds: 200),
-      mediumTheme: appTheme.textTheme.bodyMedium!.copyWith(
-        color: colorForeground,
-      ),
+      mediumTheme: appTheme.textStyle.copyWith(color: colorForeground),
       autoRun: autoRun,
       child: Material(
-        textStyle: appTheme.textTheme.bodyMedium!.copyWith(
-          color: colorForeground,
-        ),
+        textStyle: appTheme.textStyle.copyWith(color: colorForeground),
         color: Colors.transparent,
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          child: child,
+          //A color set on the Icon itself has priority
+          child: buttonType == ButtonType.icon
+              ? IconTheme.merge(
+                  data: IconThemeData(color: colorForeground),
+                  child: child,
+                )
+              : child,
         ),
       ),
     );
