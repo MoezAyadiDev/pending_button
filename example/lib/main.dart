@@ -135,7 +135,7 @@ class _HomePageState extends State<HomePage> {
               ),
               const SizedBox(height: 10),
               PendingButton.outlined(
-                asynFunction: futureErrorFunction,
+                asynFunction: futureFunction,
                 child: const Text('Oulined Success'),
               ),
               const SizedBox(height: 10),
