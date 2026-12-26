@@ -317,6 +317,7 @@ class _ButtonAnimatedState extends State<_ButtonAnimated>
 
   Widget initWidget() => Material(
     textStyle: widget.mediumTheme.copyWith(color: widget.foregroundColor),
+    color: Colors.transparent,
     child: Padding(
       padding: const EdgeInsets.symmetric(vertical: 2.5, horizontal: 2.5),
       child: Container(

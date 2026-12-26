@@ -1,3 +1,8 @@
+## 1.0.1
+
+- Fix : The button uses the theme of the app again (light and dark) when the app still uses `package:flutter/material.dart`.
+- Fix : `PendingButton.icon` now uses `iconColor`, or the primary color by default. A color set on the `Icon` itself has priority.
+
 ## 1.0.0
 
 - **Breaking** : Migrate from `package:flutter/material.dart` (deprecated) to `package:material_ui/material_ui.dart`. The app should use `material_ui` too, otherwise the button does not find the theme of the app. The `theme` parameter is now the `ThemeData` of `material_ui`.
